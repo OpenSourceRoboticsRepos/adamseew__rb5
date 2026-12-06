@@ -69,7 +69,8 @@ The repo is the ROS 2 package `rb5-ground-robot` that runs on the Jetson NX of t
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2024/repos/adamseew__rb5
+git clone --recurse-submodules -b osrr-replication https://github.com/OpenSourceRoboticsRepos/adamseew__rb5.git
+cd adamseew__rb5
 docker build --progress=plain -t osrr/adamseew__rb5:demo .
 docker run --rm --name osrr_rb5 -e ROS_DOMAIN_ID=71 osrr/adamseew__rb5:demo      # ~2 min
 docker run --rm --name osrr_rb5 -e ROS_DOMAIN_ID=71 -e DURATION_A=120 osrr/adamseew__rb5:demo   # longer path run
