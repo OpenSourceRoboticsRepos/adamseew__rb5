@@ -4,23 +4,23 @@ year: 2024
 repo: adamseew__rb5
 url: https://github.com/adamseew/rb5
 commit: dd0b27a
-paper: RB5 Low-Cost Explorer: Implementing Autonomous Long-Term Exploration on Low-Cost Robotic Hardware
+paper: "RB5 Low-Cost Explorer: Implementing Autonomous Long-Term Exploration on Low-Cost Robotic Hardware"
 languages: C++
 ros: ROS 2 Foxy
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/check_path.py, docker/obstacles_driver.py
 base_image: ros:foxy-ros-base
-gpu_required: no
+gpu_required: "no"
 data: synthetic
-demo: hardware-free run of the paper's ROS 2 nodes: dead-reckoning + vector-field path follower closed loop, gap-following obstacles node fed synthetic gap points, motor-command serial output to a socat pseudo-tty
+demo: "hardware-free run of the paper's ROS 2 nodes: dead-reckoning + vector-field path follower closed loop, gap-following obstacles node fed synthetic gap points, motor-command serial output to a socat pseudo-tty"
 run_command: docker build --progress=plain -t osrr/adamseew__rb5:demo . && docker run --rm --name osrr_rb5 -e ROS_DOMAIN_ID=71 osrr/adamseew__rb5:demo
 result: partial
 result_detail: path follower converged from 3.54 m to 0.10 m off line y=x+5 in 60 s (heading 47.1 vs 45 deg); obstacles node 5/5 synthetic gap scenarios gave expected commands; serial "0.5:-0.3 " received on fake Teensy port; no real sensor/SLAM pipeline or hardware
-fixes: use ROS 2 Foxy (Humble build fails: missing sensor_msgs dependency in CMakeLists); create ~/.ros/log before starting nodes in parallel (Foxy spdlog race abort); run node binaries directly instead of ros2 run so SIGINT stops them; socat pty linked at /dev/ttyTHS0 for the Teensy serial link
+fixes: "use ROS 2 Foxy (Humble build fails: missing sensor_msgs dependency in CMakeLists); create ~/.ros/log before starting nodes in parallel (Foxy spdlog race abort); run node binaries directly instead of ros2 run so SIGINT stops them; socat pty linked at /dev/ttyTHS0 for the Teensy serial link"
 image_size: 1.69 GB
 build_minutes: 3
 work_minutes: 40
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
